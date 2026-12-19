@@ -58,6 +58,21 @@ namespace Void2610.Arinn.Tests
         }
 
         [Test]
+        public void Selectableでないものが選択を持つ間は移動で選択を奪わない()
+        {
+            var window = CreateWindow("Window");
+            var inside = CreateButton("Inside", window.transform, new Vector2(0f, 0f));
+            OpenWithScope(window, inside, new NavigationScope(window.transform));
+            // UI Toolkit のパネル (PanelEventHandler) のように、Selectable を持たない GameObject が選択されている
+            var panel = CreateRoot("Panel").gameObject;
+            EventSystem.SetSelectedGameObject(panel);
+
+            Press(Vector2.left);
+
+            Assert.That(Selected, Is.EqualTo(panel));
+        }
+
+        [Test]
         public void スコープを登録していないウィンドウも背面の要素へは移らない()
         {
             var window = CreateWindow("Window");

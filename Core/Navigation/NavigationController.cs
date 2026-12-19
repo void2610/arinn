@@ -234,6 +234,8 @@ namespace Void2610.Arinn
 
             var selected = eventSystem.currentSelectedGameObject;
             var current = selected ? selected.GetComponent<Selectable>() : null;
+            // UI Toolkit のパネル (デバッグのパレット等) のように Selectable でないものが選択を持つ間は、その入力を奪わない
+            if (selected && !current) return;
             if (!current || !scope.Contains(current))
             {
                 // スコープの外（背面の UI）や未選択のときは、動かす代わりにスコープの中へ戻す
