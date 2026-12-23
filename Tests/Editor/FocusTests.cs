@@ -86,6 +86,77 @@ namespace Void2610.Arinn.Tests
         }
 
         [Test]
+        public void Focus_基底画面の要素へその場で移す()
+        {
+            Manager.SwitchBase(CreateBase("Base"));
+            var target = Create("Target");
+
+            Manager.Focus(target);
+
+            Assert.That(Selected, Is.EqualTo(target));
+        }
+
+        [Test]
+        public void Focus_非アクティブな要素はアクティブになってから移す()
+        {
+            var baseScreen = CreateBase("Base");
+            Manager.SwitchBase(baseScreen);
+            var target = Create("Target");
+            target.SetActive(false);
+
+            Manager.Focus(target);
+            NextFrame();
+            Assert.That(Selected, Is.EqualTo(baseScreen.Default));
+
+            target.SetActive(true);
+            NextFrame();
+            Assert.That(Selected, Is.EqualTo(target));
+        }
+
+        [Test]
+        public void Focus_上に開いているウィンドウからは奪わない()
+        {
+            Manager.SwitchBase(CreateBase("Base"));
+            var window = CreateWindow("A");
+            Manager.ShowWindow(window);
+            NextFrame();
+
+            Manager.Focus(Create("Target"));
+
+            Assert.That(Selected, Is.EqualTo(window.Default));
+        }
+
+        [Test]
+        public void Focus_開いたばかりのウィンドウの中の要素は既定要素の予約より優先する()
+        {
+            var window = CreateWindow("A");
+            var target = Create("Target");
+            target.transform.SetParent(window.transform);
+            Manager.ShowWindow(window);
+
+            Manager.Focus(target);
+            NextFrame();
+
+            Assert.That(Selected, Is.EqualTo(target));
+        }
+
+        [Test]
+        public void Focus_常時表示UIを借りている間は戻る先だけを差し替える()
+        {
+            Manager.SwitchBase(CreateBase("Base"));
+            var persistent = Create("Persistent");
+            Manager.EnterPersistentUIFocus(persistent);
+            NextFrame();
+            var target = Create("Target");
+
+            Manager.Focus(target);
+            Assert.That(Selected, Is.EqualTo(persistent));
+
+            Manager.ExitPersistentUIFocus();
+            Assert.That(Selected, Is.EqualTo(target));
+        }
+
+        [Test]
         public void ReleaseBase_ウィンドウが無ければ外した画面の選択を捨てて直前の選択へも戻さない()
         {
             var baseScreen = CreateBase("Base");

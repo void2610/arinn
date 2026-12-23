@@ -162,6 +162,23 @@ namespace Void2610.Arinn
         }
 
         /// <summary>
+        /// 今の画面の要素へフォーカスを移す。画面の中身を作り直したときなど、画面を切り替えずに選び直すときに使う。
+        /// 非アクティブならアクティブになるまで待つ。上に開いている別のウィンドウからは奪わず、常時表示 UI を借りていれば戻る先だけを差し替える。
+        /// </summary>
+        public void Focus(GameObject target)
+        {
+            if (!target) return;
+            if (TopWindow && !target.transform.IsChildOf(TopWindow.transform)) return;
+            if (IsBorrowOnTop)
+            {
+                TopScope.PreviousFocus = target;
+                return;
+            }
+            _pendingFocus = null;
+            FocusWhenActive(target);
+        }
+
+        /// <summary>
         /// 常時表示 UI へフォーカスを借りる。借用のスコープとして一番上に積む。
         /// </summary>
         public void EnterPersistentUIFocus(GameObject element) => EnterPersistentUIFocus(element, element);

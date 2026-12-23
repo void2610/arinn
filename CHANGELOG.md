@@ -11,6 +11,7 @@
 - `UIFocusManager`：ウィンドウのスタック、開く前のフォーカスの預かりと返却、フォーカスが消えたときの復帰。インスタンスとして生成でき、`Instance` はロケータとして残す
 - `WindowBase`：CanvasGroup で表示と入力の受付を切り替える基底クラス。`Open` / `Close` / `Toggle` で開閉し、閉じ始めた時点で入力を切る。既定要素と閉じるボタンはコードでも指定できる。`UIFocusManager.Instance` を使い、VContainer で注入されればそちらを優先する
 - `IFocusSource`：ウィンドウと基底画面に共通の、既定要素を返す窓口。`SwitchBase` / `SetBaseFocusSource` で基底画面を設定する。`ReleaseBase` は、その画面が基底画面のときだけ外し、ウィンドウが無ければ外した画面に残った選択も捨てる（フォーカスを持たない次の画面へ選択を持ち越さない）
+- `Focus`：画面を切り替えずに、今の画面の要素を選び直す（買った、ページを送ったなど、画面の中身を作り直したとき）。上に開いている別のウィンドウからは奪わない
 - `BorrowBase`：基底画面を一時的に預け、返り値を Dispose すると預ける前の基底画面へ戻す（預けている間に別の画面へ切り替わっていれば戻さない。上にウィンドウがあれば閉じさせず、閉じたときに戻る）。画面の上で流す掛け合いなどに使う
 - 常時表示 UI へのフォーカスの貸し借り（`EnterPersistentUIFocus` / `ExitPersistentUIFocus` / `TogglePersistentUIFocus`）
 - Cancel の部品（`TryCloseTopWindow` / `TryPopScope`）と、入力でウィンドウを開閉する `RegisterToggleAction`

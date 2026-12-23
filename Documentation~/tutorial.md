@@ -149,6 +149,13 @@ public sealed class BattleView : MonoBehaviour, IFocusSource
 manager.SwitchBase(battleView);
 ```
 
+画面を切り替えずに中身だけを作り直したとき（商品を買った、ページを送ったなど）は、選び直す要素を `Focus` に渡す。
+`EventSystem.SetSelectedGameObject` を直接呼ぶと、上に開いているウィンドウのフォーカスまで奪ってしまう。
+
+```csharp
+manager.Focus(nextButton.gameObject);
+```
+
 フォーカスを動かさずに戻り先だけを差し替えたいときは `SetBaseFocusSource` を使う。
 画面を畳むときに、フォーカスを持たない次の画面（ノベルの本文など）へ移るなら `ReleaseBase` を呼ぶ。
 その画面が今の基底画面のときだけ外し、ウィンドウが開いていなければ、畳んだ画面に残った選択も捨てる。
